@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — KEDAI STICKER CUSTOM (NUAIMS LEGACY)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-wrap { max-width: 1100px; margin: 36px auto; padding: 0 20px; }
+    .admin-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--rose); color: var(--primary-dark); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div>
+          <span class="brand-title">PANEL ADMIN • KEDAI STICKER CUSTOM</span>
+          <span class="brand-sub">NUAIMS LEGACY</span>
+        </div>
+      </a>
+      <a href="index.html" class="btn btn-outline">← Kembali ke Kedai</a>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div id="loginCard" class="admin-card" style="max-width:440px;margin:48px auto;">
+      <h2 style="margin-bottom:14px;">Log Masuk Admin</h2>
+      <form onsubmit="handleAdminLogin(event)" class="track-form">
+        <div class="form-group">
+          <label>Emel Admin</label>
+          <input type="email" id="adminEmail" required placeholder="admin@kedaistickercustom.my">
+        </div>
+        <div class="form-group">
+          <label>Kata Laluan</label>
+          <input type="password" id="adminPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Log Masuk</button>
+      </form>
+    </div>
+
+    <div id="dashboardSection" class="hidden">
+      <div class="admin-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2>Senarai Pesanan</h2>
+          <p style="color:var(--muted);font-size:0.88rem;">Urus status pengeluaran, nombor penjejakan & resit PDF.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button onclick="loadDashboard()" class="btn btn-outline">🔄 Muat Semula</button>
+          <button onclick="logoutAdmin()" class="btn btn-primary">Log Keluar</button>
+        </div>
+      </div>
+
+      <div class="admin-card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Pesanan</th>
+              <th>Pelanggan</th>
+              <th>Jumlah</th>
+              <th>Bayaran</th>
+              <th>Status Pengeluaran</th>
+              <th>Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+    let adminToken = localStorage.getItem('ksc_admin_token') || '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      if (API_URL.includes('YOUR_DEPLOYMENT_ID')) {
+        showToast('Sila masukkan API_URL Google Apps Script dalam admin.html dahulu.');
+        return;
+      }
+      const res = await callApi({
+        action: 'adminLogin',
+        email: document.getElementById('adminEmail').value.trim(),
+        password: document.getElementById('adminPassword').value
+      });
+      if (res.status === 'success' && res.token) {
+        adminToken = res.token;
+        localStorage.setItem('ksc_admin_token', adminToken);
+        showDashboard();
+      } else {
+        showToast(res.message || 'Log masuk gagal.');
+      }
+    }
+
+    function showDashboard() {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+      loadDashboard();
+    }
+
+    function logoutAdmin() {
+      localStorage.removeItem('ksc_admin_token');
+      adminToken = '';
+      location.reload();
+    }
+
+    async function loadDashboard() {
+      const res = await callApi({ action: 'adminGetDashboardData', adminToken });
+      if (res.status !== 'success') {
+        showToast(res.message || 'Gagal memuatkan data.');
+        return;
+      }
+      const tbody = document.getElementById('ordersTableBody');
+      const orders = res.orders || [];
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${o.order_id}</strong></td>
+          <td>${o.customer_name}<br><small>${o.customer_whatsapp}</small></td>
+          <td>RM ${Number(o.total_amount || 0).toFixed(2)}</td>
+          <td>${o.payment_status}</td>
+          <td>
+            <select onchange="updateStatus('${o.order_id}', this.value)">
+              <option ${o.production_status === 'MENUNGGU BAYARAN' ? 'selected' : ''}>MENUNGGU BAYARAN</option>
+              <option ${o.production_status === 'DALAM PROSES' ? 'selected' : ''}>DALAM PROSES</option>
+              <option ${o.production_status === 'SIAP DICETAK' ? 'selected' : ''}>SIAP DICETAK</option>
+              <option ${o.production_status === 'DIHANTAR' ? 'selected' : ''}>DIHANTAR</option>
+            </select>
+          </td>
+          <td>
+            ${o.receipt_pdf_url ? `<a href="${o.receipt_pdf_url}" target="_blank" class="btn btn-outline" style="padding:6px 10px;font-size:0.78rem;">Resit</a>` : '-'}
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6">Tiada pesanan buat masa ini.</td></tr>';
+    }
+
+    async function updateStatus(orderId, production_status) {
+      const res = await callApi({
+        action: 'adminUpdateOrder',
+        adminToken,
+        orderId,
+        updates: { production_status }
+      });
+      showToast(res.status === 'success' ? 'Status dikemas kini.' : (res.message || 'Ralat mengemas kini status.'));
+    }
+
+    if (adminToken && !API_URL.includes('YOUR_DEPLOYMENT_ID')) {
+      showDashboard();
+    }
+  </script>
+</body>
+</html>
