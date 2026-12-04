@@ -329,6 +329,14 @@ body {
   gap: 12px;
 }
 
+.product-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--rose);
+}
+
 .product-badge {
   display: inline-block;
   align-self: flex-start;
@@ -898,13 +906,14 @@ body {
   <div id="toast" class="toast"></div>
   <script>
 // Gantikan YOUR_DEPLOYMENT_ID dengan Web App URL daripada Google Apps Script selepas Deploy
-const API_URL = 'https://script.google.com/macros/s/AKfycbyzRxvAyUweOTXcd2h7ebhDLrqE6hkqK1QATyia8T5iGdCmwccGxIzuglAtErPg2QXV/exec';
+const API_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
 
 const FALLBACK_PRODUCTS = [
   {
-    product_id: 'FM-01',
+    product_id: 'PROD-001',
     name: 'Fridge Magnet (Saiz ID Card)',
     category: 'Magnet',
+    image_url: 'assets/fridge-magnet.jpg',
     description: 'Magnet peti sejuk bersaiz kad pengenalan, cetakan berkualiti tinggi & kalis air.',
     base_price: 2.50,
     has_wording_option: false,
@@ -912,9 +921,10 @@ const FALLBACK_PRODUCTS = [
     is_active: true
   },
   {
-    product_id: 'GH-01',
+    product_id: 'PROD-002',
     name: 'Goodies Header (Art Card Tebal)',
     category: 'Majlis & Kenduri',
+    image_url: 'assets/goodies-header.jpg',
     description: 'Header beg goodies untuk majlis perkahwinan, akikah, hari jadi & korporat.',
     base_price: 1.70,
     has_wording_option: false,
@@ -922,9 +932,10 @@ const FALLBACK_PRODUCTS = [
     is_active: true
   },
   {
-    product_id: 'TP-01',
+    product_id: 'PROD-003',
     name: 'Cake Topper Set Custom',
     category: 'Kek & Cupcake',
+    image_url: 'assets/cake-topper.jpg',
     description: 'Set topper kek & cupcake bertema custom. Pilihan tambah nama/wording (+RM3.00).',
     base_price: 8.50,
     has_wording_option: true,
@@ -932,9 +943,10 @@ const FALLBACK_PRODUCTS = [
     is_active: true
   },
   {
-    product_id: 'ST-01',
+    product_id: 'PROD-004',
     name: 'Sticker Custom (A3 Sheet)',
     category: 'Sticker',
+    image_url: 'assets/sticker-custom.jpg',
     description: 'Sticker potong ikut bentuk (die-cut / kiss-cut) untuk produk, botol & bungkusan.',
     base_price: 12.00,
     has_wording_option: false,
@@ -1005,6 +1017,7 @@ function renderProducts() {
 
   grid.innerHTML = products.map((p, idx) => `
     <div class="product-card">
+      ${p.image_url ? `<img src="${p.image_url}" alt="${p.name}" class="product-img" onerror="this.style.display='none'">` : ''}
       <span class="product-badge">${p.category || 'Custom'}</span>
       <h3>${p.name}</h3>
       <p style="font-size:0.9rem;color:var(--muted);">${p.description || ''}</p>
