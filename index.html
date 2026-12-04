@@ -956,6 +956,52 @@ body {
   }
 }
 
+.sticker-price-card {
+  margin-top: 28px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.sticker-price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+.sticker-price-box {
+  background: #fdf8f6;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.sticker-price-box h4 {
+  color: var(--primary-dark);
+  margin-bottom: 10px;
+  font-size: 0.96rem;
+}
+.sticker-price-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+.sticker-price-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed #eedae4;
+}
+.sticker-price-list li:last-child { border-bottom: none; padding-bottom: 0; }
+@media (max-width: 640px) {
+  .sticker-price-card { padding: 14px; margin-top: 18px; }
+  .sticker-price-grid { grid-template-columns: 1fr; gap: 12px; }
+  .sticker-price-list { font-size: 0.8rem; }
+}
+
   </style>
 </head>
 <body>
@@ -1051,6 +1097,42 @@ body {
         </div>
         <div class="category-filter" id="categoryFilterBar"></div>
         <div class="products-grid" id="productsGrid"></div>
+
+        <div id="stickerPriceList" class="sticker-price-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h3 style="color:var(--primary-dark);font-size:1.15rem;">📋 Senarai Harga & Saiz Sticker</h3>
+              <p style="font-size:0.86rem;color:var(--muted);">Semua saiz di bawah berharga <strong>RM 3.00 / sheet</strong> (mengikut bentuk & saiz pilihan anda).</p>
+            </div>
+            <span class="pill-badge" style="margin-bottom:0;">RM 3.00 / Sheet</span>
+          </div>
+          <div class="sticker-price-grid">
+            <div class="sticker-price-box">
+              <h4>Saiz Standard (Bulat / Segi Empat)</h4>
+              <ul class="sticker-price-list">
+                <li><span>Circle / Square 3cm</span><strong>53 pcs • RM3.00</strong></li>
+                <li><span>Circle / Square 4cm</span><strong>30 pcs • RM3.00</strong></li>
+                <li><span>Circle / Square 5cm</span><strong>20 pcs • RM3.00</strong></li>
+                <li><span>Circle / Square 6cm</span><strong>12 pcs • RM3.00</strong></li>
+                <li><span>Square 7cm</span><strong>7 pcs • RM3.00</strong></li>
+                <li><span>Circle 7cm</span><strong>8 pcs • RM3.00</strong></li>
+                <li><span>Circle / Square 8cm</span><strong>6 pcs • RM3.00</strong></li>
+                <li><span>Circle / Square 9cm</span><strong>5 pcs • RM3.00</strong></li>
+                <li><span>Circle 10cm</span><strong>4 pcs • RM3.00</strong></li>
+                <li><span>Square 10cm</span><strong>2 pcs • RM3.00</strong></li>
+              </ul>
+            </div>
+            <div class="sticker-price-box">
+              <h4>Saiz Custom (Segi Empat)</h4>
+              <ul class="sticker-price-list">
+                <li><span>Square 7×5cm</span><strong>10 pcs • RM3.00</strong></li>
+                <li><span>Square 5×3cm</span><strong>30 pcs • RM3.00</strong></li>
+                <li><span>Square 6×4cm</span><strong>12–16 pcs • RM3.00</strong></li>
+                <li><span>Square 6.5×6cm</span><strong>12 pcs • RM3.00</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
