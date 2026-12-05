@@ -231,7 +231,7 @@
       <div id="tab-payment" class="hidden">
         <div class="admin-card">
           <h3 style="margin-bottom:6px;">💳 Tetapan Kaedah Bayaran Kedai</h3>
-          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">Maklumat di bawah akan dipaparkan kepada pelanggan semasa checkout (Online Transfer / DuitNow QR, Payment Link & Touch 'n Go eWallet).</p>
+          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:18px;">Maklumat di bawah akan dipaparkan kepada pelanggan semasa checkout (Online Transfer / DuitNow QR & Bank Online / Payment Link).</p>
           <form onsubmit="savePaymentConfig(event)">
             <div class="form-grid">
               <div class="form-group">
@@ -256,14 +256,6 @@
                 <input type="text" id="cfgDuitNowQr" placeholder="URL Gambar DuitNow QR" style="margin-top:6px;" oninput="syncQrPreview('cfgDuitNowQr', 'cfgDuitNowPreview')">
                 <img id="cfgDuitNowPreview" class="preview-img hidden" alt="DuitNow QR">
               </div>
-              <div class="form-group">
-                <label>Nombor / ID Touch 'n Go eWallet</label>
-                <input type="text" id="cfgTngNum" placeholder="Contoh: +60 11-2848 7634">
-                <label style="margin-top:10px;">Muat Naik Gambar QR Touch 'n Go</label>
-                <input type="file" id="cfgTngFile" accept="image/*" onchange="uploadQrImage(event, 'cfgTngQr', 'cfgTngPreview')">
-                <input type="text" id="cfgTngQr" placeholder="URL Gambar QR Touch 'n Go" style="margin-top:6px;" oninput="syncQrPreview('cfgTngQr', 'cfgTngPreview')">
-                <img id="cfgTngPreview" class="preview-img hidden" alt="TNG QR">
-              </div>
               <div class="form-group full">
                 <label>Nota Tambahan Pembayaran untuk Pelanggan</label>
                 <textarea id="cfgPayNote" rows="2" placeholder="Contoh: Sila nyatakan No. Pesanan pada rujukan bayaran & muat naik resit."></textarea>
@@ -280,7 +272,7 @@
   <script src="config.js"></script>
   <script>
     // Gantikan YOUR_DEPLOYMENT_ID dengan Web App URL Google Apps Script anda
-    const API_URL = window.API_URL || 'https://script.google.com/macros/s/AKfycbwODD3veTywtdh2XZneradKPXflGqpqjTLKxu5P-xmy3Naktvcut9gWQ2ME2a-YE8YY/exec';
+    const API_URL = window.API_URL || 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
     let adminToken = localStorage.getItem('ksc_admin_token') || '';
     let allOrders = [];
     let allProducts = [];
@@ -464,11 +456,8 @@
           document.getElementById('cfgBankHolder').value = c.bank_holder || 'NUAIMS LEGACY';
           document.getElementById('cfgPayLink').value = c.payment_link_url || '';
           document.getElementById('cfgDuitNowQr').value = c.duitnow_qr_url || '';
-          document.getElementById('cfgTngNum').value = c.tng_number || '';
-          document.getElementById('cfgTngQr').value = c.tng_qr_url || '';
           document.getElementById('cfgPayNote').value = c.pay_note || '';
           syncQrPreview('cfgDuitNowQr', 'cfgDuitNowPreview');
-          syncQrPreview('cfgTngQr', 'cfgTngPreview');
         }
       } catch (e) {}
     }
@@ -512,8 +501,6 @@
           bank_holder: document.getElementById('cfgBankHolder').value.trim(),
           payment_link_url: document.getElementById('cfgPayLink').value.trim(),
           duitnow_qr_url: document.getElementById('cfgDuitNowQr').value.trim(),
-          tng_number: document.getElementById('cfgTngNum').value.trim(),
-          tng_qr_url: document.getElementById('cfgTngQr').value.trim(),
           pay_note: document.getElementById('cfgPayNote').value.trim()
         };
         const res = await callApi({ action: 'adminSavePaymentConfig', adminToken, config });
