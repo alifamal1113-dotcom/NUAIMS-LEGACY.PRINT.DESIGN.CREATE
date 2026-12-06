@@ -3140,21 +3140,40 @@ function resetMgmtProductForm() {
 
 function editMgmtProduct(index) {
   const p = mgmtProducts[index];
-  if (!p) return;
+  if (!p) {
+    showToast('Produk tidak ditemui untuk diedit.');
+    return;
+  }
   switchMgmtTab('products');
-  document.getElementById('mgmtProdFormTitle').textContent = `✏️ Edit Produk: ${p.name}`;
+  const titleEl = document.getElementById('mgmtProdFormTitle');
+  if (titleEl) titleEl.textContent = `✏️ Edit Produk: ${p.name}`;
   document.getElementById('mgmtProdId').value = p.product_id || '';
   document.getElementById('mgmtProdName').value = p.name || '';
   document.getElementById('mgmtProdCategory').value = p.category || '';
   document.getElementById('mgmtProdPrice').value = Number(p.base_price || 0).toFixed(2);
   document.getElementById('mgmtProdSize').value = p.size_spec || '';
-  document.getElementById('mgmtProdHasWording').checked = Boolean(p.has_wording_option);
+  const hasWording = p.has_wording_option === true || String(p.has_wording_option).toLowerCase() === 'true';
+  const isActive = p.is_active !== false && String(p.is_active).toLowerCase() !== 'false';
+  document.getElementById('mgmtProdHasWording').checked = hasWording;
   document.getElementById('mgmtProdWordingPrice').value = Number(p.wording_price || 0).toFixed(2);
   document.getElementById('mgmtProdImageUrl').value = p.image_url || '';
+  const fileEl = document.getElementById('mgmtProdImageFile');
+  if (fileEl) fileEl.value = '';
   document.getElementById('mgmtProdDesc').value = p.description || '';
-  document.getElementById('mgmtProdIsActive').checked = Boolean(p.is_active);
+  document.getElementById('mgmtProdIsActive').checked = isActive;
   mgmtPendingImages = [];
   renderMgmtImageGrid();
+
+  const formCard = titleEl?.closest('.mgmt-card');
+  if (formCard) {
+    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    formCard.style.boxShadow = '0 0 0 3px rgba(194, 24, 91, 0.28)';
+    setTimeout(() => { formCard.style.boxShadow = ''; }, 1600);
+  }
+  setTimeout(() => {
+    document.getElementById('mgmtProdName')?.focus({ preventScroll: true });
+  }, 250);
+  showToast(`Mengedit produk: ${p.name}`);
 }
 
 function previewMgmtImages(e) {
