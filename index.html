@@ -996,10 +996,109 @@ body {
   border-bottom: 1px dashed #eedae4;
 }
 .sticker-price-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.sticker-opt-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1.5px solid #edd9e3;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+.sticker-opt-btn:hover {
+  border-color: var(--primary);
+  background: #fff8fb;
+}
+.sticker-opt-btn.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #fff1f6, #ffe5ef);
+  box-shadow: 0 2px 8px rgba(194, 24, 91, 0.14);
+}
+.sticker-opt-btn .opt-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+.sticker-shape-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sticker-shape-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.15s ease;
+}
+.sticker-shape-pill:hover { border-color: var(--primary); }
+.sticker-shape-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.sticker-quick-buy {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff7fa;
+  border: 1.5px solid #f2cadb;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  align-items: end;
+}
+.sticker-card-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  max-height: 175px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+.sticker-card-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1.5px solid #edd9e3;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  transition: all 0.15s ease;
+}
+.sticker-card-pill:hover { border-color: var(--primary); background: #fff8fb; }
+.sticker-card-pill.active {
+  border-color: var(--primary);
+  background: #ffe8f1;
+  box-shadow: 0 2px 6px rgba(194, 24, 91, 0.14);
+}
+.sticker-card-pill strong { color: var(--primary-dark); font-size: 0.74rem; }
 @media (max-width: 640px) {
   .sticker-price-card { padding: 14px; margin-top: 18px; }
   .sticker-price-grid { grid-template-columns: 1fr; gap: 12px; }
   .sticker-price-list { font-size: 0.8rem; }
+  .sticker-quick-buy { grid-template-columns: 1fr; padding: 12px; }
+  .sticker-card-pills { grid-template-columns: 1fr; max-height: 160px; }
 }
 
 .prod-slider-wrap {
@@ -1199,35 +1298,51 @@ body {
         <div id="stickerPriceList" class="sticker-price-card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
             <div>
-              <h3 style="color:var(--primary-dark);font-size:1.15rem;">📋 Senarai Harga & Saiz Sticker</h3>
-              <p style="font-size:0.86rem;color:var(--muted);">Semua saiz di bawah berharga <strong>RM 3.00 / sheet</strong> (mengikut bentuk & saiz pilihan anda).</p>
+              <h3 style="color:var(--primary-dark);font-size:1.15rem;">🛒 Pilih Saiz & Harga Sticker (Terus Beli)</h3>
+              <p style="font-size:0.86rem;color:var(--muted);">Klik bentuk dan saiz sticker pilihan anda di bawah (<strong>RM 3.00 / sheet</strong>), kemudian masukkan ke troli.</p>
             </div>
             <span class="pill-badge" style="margin-bottom:0;">RM 3.00 / Sheet</span>
           </div>
-          <div class="sticker-price-grid">
-            <div class="sticker-price-box">
-              <h4>Saiz Standard (Bulat / Segi Empat)</h4>
-              <ul class="sticker-price-list">
-                <li><span>Circle / Square 3cm</span><strong>53 pcs • RM3.00</strong></li>
-                <li><span>Circle / Square 4cm</span><strong>30 pcs • RM3.00</strong></li>
-                <li><span>Circle / Square 5cm</span><strong>20 pcs • RM3.00</strong></li>
-                <li><span>Circle / Square 6cm</span><strong>12 pcs • RM3.00</strong></li>
-                <li><span>Square 7cm</span><strong>7 pcs • RM3.00</strong></li>
-                <li><span>Circle 7cm</span><strong>8 pcs • RM3.00</strong></li>
-                <li><span>Circle / Square 8cm</span><strong>6 pcs • RM3.00</strong></li>
-                <li><span>Circle / Square 9cm</span><strong>5 pcs • RM3.00</strong></li>
-                <li><span>Circle 10cm</span><strong>4 pcs • RM3.00</strong></li>
-                <li><span>Square 10cm</span><strong>2 pcs • RM3.00</strong></li>
-              </ul>
+
+          <div style="margin-top:12px;">
+            <div style="font-size:0.83rem;font-weight:700;color:var(--primary-dark);">1. Pilih Bentuk Sticker:</div>
+            <div class="sticker-shape-pills" id="quickStickerShapePills">
+              <button type="button" class="sticker-shape-pill active" data-shape="Bulat (Circle)" onclick="selectQuickStickerShape(this)">⚪ Bulat (Circle)</button>
+              <button type="button" class="sticker-shape-pill" data-shape="Segi Empat (Square)" onclick="selectQuickStickerShape(this)">⬛ Segi Empat (Square)</button>
+              <button type="button" class="sticker-shape-pill" data-shape="Potong Bentuk Custom (Die-Cut)" onclick="selectQuickStickerShape(this)">✂️ Potong Bentuk Custom (Die-Cut)</button>
             </div>
-            <div class="sticker-price-box">
-              <h4>Saiz Custom (Segi Empat)</h4>
-              <ul class="sticker-price-list">
-                <li><span>Square 7×5cm</span><strong>10 pcs • RM3.00</strong></li>
-                <li><span>Square 5×3cm</span><strong>30 pcs • RM3.00</strong></li>
-                <li><span>Square 6×4cm</span><strong>12–16 pcs • RM3.00</strong></li>
-                <li><span>Square 6.5×6cm</span><strong>12 pcs • RM3.00</strong></li>
-              </ul>
+          </div>
+
+          <div style="margin-top:14px;font-size:0.83rem;font-weight:700;color:var(--primary-dark);">2. Klik Saiz & Harga Pilihan:</div>
+          <div class="sticker-price-grid" id="quickStickerSizeGrid"></div>
+
+          <div class="sticker-quick-buy">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div>
+                <div style="font-size:0.8rem;color:var(--muted);font-weight:600;">Pilihan Semasa:</div>
+                <div id="quickStickerSummary" style="font-size:0.95rem;font-weight:700;color:var(--primary-dark);margin-top:2px;">Bulat (Circle) • Bulat / Segi Empat 3cm — 53 pcs/sheet</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="quickStickerQty">Bilangan Sheet</label>
+                  <input type="number" id="quickStickerQty" min="1" value="1" oninput="updateQuickStickerTotal()">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="quickStickerNote">Nota Reka Bentuk</label>
+                  <input type="text" id="quickStickerNote" placeholder="Cth: Tema pastel / nama">
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="quickStickerFile">Muat Naik Gambar / Logo (Pilihan)</label>
+                <input type="file" id="quickStickerFile" accept="image/*,.pdf">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch;">
+              <div style="background:#fff;border:1px solid #edd9e3;border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.86rem;color:var(--muted);font-weight:600;">Jumlah Harga:</span>
+                <strong id="quickStickerTotal" style="font-size:1.25rem;color:var(--primary-dark);">RM 3.00</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-full" onclick="addQuickStickerToCart()">🛒 Pilih &amp; Masuk Troli</button>
             </div>
           </div>
         </div>
@@ -1829,6 +1944,7 @@ function setCategoryFilter(cat) {
   activeCategory = cat;
   localStorage.setItem('ksc_active_cat', cat);
   renderProducts();
+  renderQuickStickerOptions();
 }
 
 function isApiConfigured() {
@@ -1978,10 +2094,10 @@ function renderProducts() {
       <h3>${p.name}</h3>
       ${p.size_spec ? `<div style="font-size:0.82rem;color:var(--muted);font-weight:600;">📏 ${p.size_spec}</div>` : ''}
       <p class="product-desc-clamp">${p.description || ''}</p>
-      <div class="product-price" id="prod-price-${idx}">RM ${Number((p.name || '').toLowerCase().includes('sticker') ? 3 : p.base_price).toFixed(2)}${(p.name || '').toLowerCase().includes('sticker') ? ' <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">/sheet</small>' : ''}</div>
+      <div class="product-price" id="prod-price-${idx}">RM ${Number(((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? 3 : p.base_price).toFixed(2)}${((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? ' <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">/sheet (Jumlah: RM 3.00)</small>' : ''}</div>
 
       <div class="product-controls">
-        ${(p.name || '').toLowerCase().includes('sticker') ? `
+        ${((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? `
           <div class="form-group">
             <label for="sticker-shape-${idx}">Bentuk Sticker</label>
             <select id="sticker-shape-${idx}">
@@ -1991,8 +2107,16 @@ function renderProducts() {
             </select>
           </div>
           <div class="form-group">
-            <label for="sticker-size-${idx}">Saiz & Kuantiti/Sheet (RM3.00/sheet)</label>
-            <select id="sticker-size-${idx}" onchange="updateStickerPriceDisplay(${idx}, this)">
+            <label for="sticker-size-${idx}">Pilih Saiz & Harga Sticker</label>
+            <div class="sticker-card-pills" id="sticker-pills-${idx}">
+              ${STICKER_SIZE_OPTIONS.map((o, oIdx) => `
+                <button type="button" class="sticker-card-pill ${oIdx === 0 ? 'active' : ''}" onclick="selectProductStickerSize(${idx}, ${oIdx}, this)">
+                  <span>${o.label}</span>
+                  <strong>RM ${Number(o.price).toFixed(2)}/sheet</strong>
+                </button>
+              `).join('')}
+            </div>
+            <select id="sticker-size-${idx}" onchange="updateStickerPriceDisplay(${idx}, this)" style="margin-top:6px;">
               <optgroup label="Saiz Standard (RM3.00 / sheet)">
                 ${STICKER_SIZE_OPTIONS.filter(o => o.group.startsWith('Saiz Standard')).map(o => `<option value="${o.label}" data-price="${o.price}">${o.label}</option>`).join('')}
               </optgroup>
@@ -2003,14 +2127,14 @@ function renderProducts() {
           </div>
         ` : ''}
         <div class="form-group">
-          <label for="qty-${idx}">${(p.name || '').toLowerCase().includes('sticker') ? 'Bilangan Sheet' : 'Kuantiti'}</label>
-          <input type="number" id="qty-${idx}" min="1" value="1">
+          <label for="qty-${idx}">${((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? 'Bilangan Sheet' : 'Kuantiti'}</label>
+          <input type="number" id="qty-${idx}" min="1" value="1" oninput="updateStickerPriceDisplay(${idx})">
         </div>
 
         ${p.has_wording_option ? `
           <div class="form-group">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-              <input type="checkbox" id="wording-chk-${idx}" onchange="toggleWordingInput(${idx})" style="width:auto;">
+              <input type="checkbox" id="wording-chk-${idx}" onchange="toggleWordingInput(${idx}); updateStickerPriceDisplay(${idx});" style="width:auto;">
               Tambah Wording Custom (+RM ${Number(p.wording_price || 3).toFixed(2)})
             </label>
             <input type="text" id="wording-txt-${idx}" class="hidden" placeholder="Masukkan nama / teks wording">
@@ -2194,11 +2318,154 @@ async function inlineSeedProducts() {
   await loadProducts();
 }
 
+let quickStickerState = {
+  shape: 'Bulat (Circle)',
+  sizeIdx: 0
+};
+
+function renderQuickStickerOptions() {
+  const grid = document.getElementById('quickStickerSizeGrid');
+  if (!grid) return;
+  const stdItems = STICKER_SIZE_OPTIONS
+    .map((o, idx) => ({ ...o, idx }))
+    .filter(o => o.group.startsWith('Saiz Standard'));
+  const custItems = STICKER_SIZE_OPTIONS
+    .map((o, idx) => ({ ...o, idx }))
+    .filter(o => o.group.startsWith('Saiz Custom'));
+
+  const renderGroup = (title, items) => `
+    <div class="sticker-price-box">
+      <h4>${title}</h4>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        ${items.map(item => `
+          <button type="button" class="sticker-opt-btn ${quickStickerState.sizeIdx === item.idx ? 'active' : ''}" onclick="selectQuickStickerSize(${item.idx})">
+            <span>${item.label}</span>
+            <span class="opt-meta">RM ${Number(item.price).toFixed(2)} ${quickStickerState.sizeIdx === item.idx ? '✓' : ''}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>`;
+
+  grid.innerHTML =
+    renderGroup('Saiz Standard (Bulat / Segi Empat)', stdItems) +
+    renderGroup('Saiz Custom (Segi Empat)', custItems);
+  updateQuickStickerTotal();
+}
+
+function selectQuickStickerShape(btn) {
+  quickStickerState.shape = btn?.dataset?.shape || 'Bulat (Circle)';
+  document.querySelectorAll('#quickStickerShapePills .sticker-shape-pill').forEach(el => {
+    el.classList.toggle('active', el === btn);
+  });
+  updateQuickStickerTotal();
+}
+
+function selectQuickStickerSize(idx) {
+  quickStickerState.sizeIdx = idx;
+  renderQuickStickerOptions();
+}
+
+function updateQuickStickerTotal() {
+  const opt = STICKER_SIZE_OPTIONS[quickStickerState.sizeIdx] || STICKER_SIZE_OPTIONS[0];
+  const qty = Math.max(1, parseInt(document.getElementById('quickStickerQty')?.value || '1', 10));
+  const total = Number(opt.price || 3) * qty;
+  const summaryEl = document.getElementById('quickStickerSummary');
+  const totalEl = document.getElementById('quickStickerTotal');
+  if (summaryEl) summaryEl.textContent = `${quickStickerState.shape} • ${opt.label} (RM ${Number(opt.price).toFixed(2)}/sheet)`;
+  if (totalEl) totalEl.textContent = `RM ${total.toFixed(2)}`;
+}
+
+async function addQuickStickerToCart() {
+  const opt = STICKER_SIZE_OPTIONS[quickStickerState.sizeIdx] || STICKER_SIZE_OPTIONS[0];
+  const qty = Math.max(1, parseInt(document.getElementById('quickStickerQty')?.value || '1', 10));
+  const rawNote = document.getElementById('quickStickerNote')?.value.trim() || '';
+  const stickerProd = products.find(p =>
+    (p.name || '').toLowerCase().includes('sticker') ||
+    (p.category || '').toLowerCase().includes('sticker')
+  ) || { product_id: 'PROD-STICKER-CUSTOM', name: 'Sticker Custom' };
+
+  const note = [`[${quickStickerState.shape} | ${opt.label}]`, rawNote].filter(Boolean).join(' • ');
+  const fileInput = document.getElementById('quickStickerFile');
+  let uploadedFileUrl = '';
+  let fileName = '';
+
+  if (fileInput?.files?.[0]) {
+    const file = fileInput.files[0];
+    fileName = file.name;
+    if (isApiConfigured()) {
+      try {
+        showToast('Memuat naik fail reka bentuk...');
+        const filePayload = await readFileAsBase64(file);
+        const uploadRes = await callApi({ action: 'uploadFile', ...filePayload });
+        if (uploadRes.status === 'success') uploadedFileUrl = uploadRes.fileUrl || '';
+      } catch (err) {
+        console.warn('Ralat muat naik fail:', err);
+      }
+    }
+  }
+
+  const unitPrice = Number(opt.price || 3);
+  cart.push({
+    product_id: stickerProd.product_id,
+    name: stickerProd.name,
+    quantity: qty,
+    unit_price: unitPrice,
+    line_total: unitPrice * qty,
+    add_wording: false,
+    wording_text: '',
+    note,
+    file_name: fileName,
+    file_url: uploadedFileUrl
+  });
+
+  saveAndRenderCart();
+  openCartDrawer();
+  showToast('Sticker pilihan ditambah ke troli.');
+}
+
+function selectProductStickerSize(idx, optIdx, btn) {
+  const selectEl = document.getElementById(`sticker-size-${idx}`);
+  const opt = STICKER_SIZE_OPTIONS[optIdx];
+  if (selectEl && opt) {
+    selectEl.value = opt.label;
+  }
+  const pillsWrap = document.getElementById(`sticker-pills-${idx}`);
+  if (pillsWrap) {
+    pillsWrap.querySelectorAll('.sticker-card-pill').forEach((el, i) => {
+      el.classList.toggle('active', i === optIdx);
+    });
+  }
+  updateStickerPriceDisplay(idx, selectEl);
+}
+
 function updateStickerPriceDisplay(idx, selectEl) {
-  const opt = selectEl?.options?.[selectEl.selectedIndex];
-  const price = parseFloat(opt?.dataset?.price || '3.00');
+  const product = products[idx];
+  if (!product) return;
+  const isSticker = (product.name || '').toLowerCase().includes('sticker') || (product.category || '').toLowerCase().includes('sticker');
+  const sel = selectEl || document.getElementById(`sticker-size-${idx}`);
+  const opt = sel?.options?.[sel.selectedIndex];
+  if (sel && !selectEl) {
+    const pillsWrap = document.getElementById(`sticker-pills-${idx}`);
+    if (pillsWrap) {
+      pillsWrap.querySelectorAll('.sticker-card-pill').forEach((el, i) => {
+        el.classList.toggle('active', STICKER_SIZE_OPTIONS[i]?.label === sel.value);
+      });
+    }
+  }
+  const baseUnit = isSticker ? parseFloat(opt?.dataset?.price || '3.00') : Number(product.base_price || 0);
+  const wordingChk = document.getElementById(`wording-chk-${idx}`);
+  const wordingFee = wordingChk?.checked ? Number(product.wording_price || 0) : 0;
+  const unitPrice = baseUnit + wordingFee;
+  const qty = Math.max(1, parseInt(document.getElementById(`qty-${idx}`)?.value || '1', 10));
+  const total = unitPrice * qty;
   const el = document.getElementById(`prod-price-${idx}`);
-  if (el) el.innerHTML = `RM ${price.toFixed(2)} <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">/sheet</small>`;
+  if (el) {
+    if (isSticker) {
+      el.innerHTML = `RM ${unitPrice.toFixed(2)} <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">/sheet (Jumlah: RM ${total.toFixed(2)})</small>`;
+    } else {
+      el.innerHTML = `RM ${unitPrice.toFixed(2)}${qty > 1 ? ` <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">(Jumlah: RM ${total.toFixed(2)})</small>` : ''}`;
+    }
+  }
 }
 
 function toggleWordingInput(idx) {
@@ -2621,6 +2888,12 @@ let mgmtOrders = [];
 let mgmtProducts = [];
 let mgmtPendingImages = [];
 
+function renderAdminInlineBar() {
+  const bar = document.getElementById('adminProductBar');
+  if (bar) bar.classList.toggle('hidden', !isAdminLoggedIn());
+  renderProducts();
+}
+
 function syncNavLoginButton() {
   const btn = document.getElementById('navLoginBtn');
   if (!btn) return;
@@ -2677,6 +2950,8 @@ async function handleMgmtLogin(e) {
     } else {
       showToast(res.message || 'Log masuk gagal.');
     }
+  } catch (err) {
+    showToast('Ralat sambungan pelayan: ' + (err.message || err));
   } finally {
     btn.disabled = false;
     btn.textContent = 'Log Masuk';
