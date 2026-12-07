@@ -1519,6 +1519,7 @@ body {
                   </div>
                 </div>
                 <div class="form-group full"><label>Penerangan Produk</label><textarea id="mgmtProdDesc" rows="2"></textarea></div>
+                <div class="form-group full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="mgmtProdHasSizeOption" style="width:auto;"> Paparkan Pilihan Saiz &amp; Harga Sticker (RM3/sheet) pada produk ini</label></div>
                 <div class="form-group full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="mgmtProdIsActive" checked style="width:auto;"> Aktifkan &amp; Paparkan di Kedai</label></div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
@@ -1728,6 +1729,11 @@ body {
             </div>
           </div>
           <div class="form-group full"><label>Penerangan</label><textarea id="inProdDesc" rows="2"></textarea></div>
+          <div class="form-group full">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="inProdHasSizeOption" style="width:auto;"> Paparkan Pilihan Saiz &amp; Harga Sticker (RM3/sheet) pada produk ini
+            </label>
+          </div>
           <div class="form-group full">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
               <input type="checkbox" id="inProdIsActive" checked style="width:auto;"> Paparkan produk ini di kedai
@@ -2016,11 +2022,19 @@ async function callApi(payload) {
   return res.json();
 }
 
+function shouldShowStickerSizes(p) {
+  if (!p) return false;
+  if (p.has_size_option !== undefined && p.has_size_option !== null && String(p.has_size_option).trim() !== '') {
+    return p.has_size_option === true || String(p.has_size_option).trim().toLowerCase() === 'true';
+  }
+  return (p.name || '').toLowerCase().includes('sticker');
+}
+
 async function loadProducts() {
   if (isApiConfigured()) {
     try {
       const data = await callApi({ action: 'getProducts' });
-      if (data.status === 'success' && Array.isArray(data.products) && data.products.length > 0) {
+      if (data.status === 'success' && Array.isArray(data.products)) {
         products = data.products;
       }
     } catch (err) {
@@ -2094,10 +2108,10 @@ function renderProducts() {
       <h3>${p.name}</h3>
       ${p.size_spec ? `<div style="font-size:0.82rem;color:var(--muted);font-weight:600;">📏 ${p.size_spec}</div>` : ''}
       <p class="product-desc-clamp">${p.description || ''}</p>
-      <div class="product-price" id="prod-price-${idx}">RM ${Number(((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? 3 : p.base_price).toFixed(2)}${((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? ' <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">/sheet (Jumlah: RM 3.00)</small>' : ''}</div>
+      <div class="product-price" id="prod-price-${idx}">RM ${Number(shouldShowStickerSizes(p) ? 3 : p.base_price).toFixed(2)}${shouldShowStickerSizes(p) ? ' <small style="font-size:0.75rem;color:var(--muted);font-weight:600;">/sheet (Jumlah: RM 3.00)</small>' : ''}</div>
 
       <div class="product-controls">
-        ${((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? `
+        ${shouldShowStickerSizes(p) ? `
           <div class="form-group">
             <label for="sticker-shape-${idx}">Bentuk Sticker</label>
             <select id="sticker-shape-${idx}">
@@ -2127,7 +2141,7 @@ function renderProducts() {
           </div>
         ` : ''}
         <div class="form-group">
-          <label for="qty-${idx}">${((p.name || '').toLowerCase().includes('sticker') || (p.category || '').toLowerCase().includes('sticker')) ? 'Bilangan Sheet' : 'Kuantiti'}</label>
+          <label for="qty-${idx}">${shouldShowStickerSizes(p) ? 'Bilangan Sheet' : 'Kuantiti'}</label>
           <input type="number" id="qty-${idx}" min="1" value="1" oninput="updateStickerPriceDisplay(${idx})">
         </div>
 
@@ -2205,22 +2219,25 @@ function isAdminLoggedIn() {
   return Boolean(localStorage.getItem('ksc_admin_token')) && isApiConfigured();
 }
 
-function openInlineProductModal(idx) {
+function openInlineProductModal(idxOrProd) {
   const modal = document.getElementById('inlineProdModal');
   if (!modal) return;
-  if (typeof idx === 'number' && products[idx]) {
-    const p = products[idx];
-    document.getElementById('inlineProdTitle').textContent = '✏️ Edit Produk: ' + p.name;
+  const p = (typeof idxOrProd === 'number') ? products[idxOrProd] : (idxOrProd && typeof idxOrProd === 'object' ? idxOrProd : null);
+  if (p) {
+    document.getElementById('inlineProdTitle').textContent = '✏️ Edit Produk: ' + (p.name || '');
     document.getElementById('inProdId').value = p.product_id || '';
     document.getElementById('inProdName').value = p.name || '';
     document.getElementById('inProdCategory').value = p.category || '';
-    document.getElementById('inProdPrice').value = p.base_price || 0;
+    document.getElementById('inProdPrice').value = Number(p.base_price || 0).toFixed(2);
     document.getElementById('inProdSize').value = p.size_spec || '';
-    document.getElementById('inProdHasWording').checked = Boolean(p.has_wording_option);
-    document.getElementById('inProdWordingPrice').value = p.wording_price || 0;
+    const hasWording = p.has_wording_option === true || String(p.has_wording_option).toLowerCase() === 'true';
+    const isActive = p.is_active !== false && String(p.is_active).toLowerCase() !== 'false';
+    document.getElementById('inProdHasWording').checked = hasWording;
+    document.getElementById('inProdHasSizeOption').checked = shouldShowStickerSizes(p);
+    document.getElementById('inProdWordingPrice').value = Number(p.wording_price || 0).toFixed(2);
     document.getElementById('inProdImgUrl').value = p.image_url || '';
     document.getElementById('inProdDesc').value = p.description || '';
-    document.getElementById('inProdIsActive').checked = p.is_active !== false;
+    document.getElementById('inProdIsActive').checked = isActive;
   } else {
     document.getElementById('inlineProdTitle').textContent = '➕ Tambah Produk Baharu';
     document.getElementById('inProdId').value = '';
@@ -2229,13 +2246,19 @@ function openInlineProductModal(idx) {
     document.getElementById('inProdPrice').value = '';
     document.getElementById('inProdSize').value = '';
     document.getElementById('inProdHasWording').checked = false;
+    document.getElementById('inProdHasSizeOption').checked = false;
     document.getElementById('inProdWordingPrice').value = '0';
     document.getElementById('inProdImgUrl').value = '';
     document.getElementById('inProdDesc').value = '';
     document.getElementById('inProdIsActive').checked = true;
   }
-  document.getElementById('inProdFile').value = '';
-  const pg = document.getElementById('inProdPreviewGrid'); if (pg) pg.innerHTML = '';
+  const fileEl = document.getElementById('inProdFile');
+  if (fileEl) fileEl.value = '';
+  const pg = document.getElementById('inProdPreviewGrid');
+  if (pg) {
+    const saved = parseImageUrls(document.getElementById('inProdImgUrl').value || '');
+    pg.innerHTML = saved.map(u => `<img src="${u}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" onerror="this.style.display='none'">`).join('');
+  }
   modal.classList.add('open');
 }
 
@@ -2268,6 +2291,7 @@ async function saveInlineProduct(e) {
       size_spec: document.getElementById('inProdSize').value.trim(),
       base_price: parseFloat(document.getElementById('inProdPrice').value || '0'),
       has_wording_option: document.getElementById('inProdHasWording').checked,
+      has_size_option: document.getElementById('inProdHasSizeOption').checked,
       wording_price: parseFloat(document.getElementById('inProdWordingPrice').value || '0'),
       image_url: imageUrl,
       description: document.getElementById('inProdDesc').value.trim(),
@@ -2277,7 +2301,12 @@ async function saveInlineProduct(e) {
     if (res.status === 'success') {
       showToast(res.message || 'Produk berjaya disimpan!');
       closeInlineProductModal();
+      activeCategory = 'Semua';
+      localStorage.setItem('ksc_active_cat', 'Semua');
+      const searchEl = document.getElementById('productSearchInput');
+      if (searchEl) searchEl.value = '';
       await loadProducts();
+      if (mgmtToken) await loadMgmtProducts();
     } else {
       showToast(res.message || 'Gagal menyimpan (sila log masuk semula).');
     }
@@ -2441,7 +2470,7 @@ function selectProductStickerSize(idx, optIdx, btn) {
 function updateStickerPriceDisplay(idx, selectEl) {
   const product = products[idx];
   if (!product) return;
-  const isSticker = (product.name || '').toLowerCase().includes('sticker') || (product.category || '').toLowerCase().includes('sticker');
+  const isSticker = shouldShowStickerSizes(product);
   const sel = selectEl || document.getElementById(`sticker-size-${idx}`);
   const opt = sel?.options?.[sel.selectedIndex];
   if (sel && !selectEl) {
@@ -3129,6 +3158,7 @@ function resetMgmtProductForm() {
   document.getElementById('mgmtProdPrice').value = '';
   document.getElementById('mgmtProdSize').value = '';
   document.getElementById('mgmtProdHasWording').checked = false;
+  document.getElementById('mgmtProdHasSizeOption').checked = false;
   document.getElementById('mgmtProdWordingPrice').value = '0';
   document.getElementById('mgmtProdImageUrl').value = '';
   document.getElementById('mgmtProdImageFile').value = '';
@@ -3155,6 +3185,7 @@ function editMgmtProduct(index) {
   const hasWording = p.has_wording_option === true || String(p.has_wording_option).toLowerCase() === 'true';
   const isActive = p.is_active !== false && String(p.is_active).toLowerCase() !== 'false';
   document.getElementById('mgmtProdHasWording').checked = hasWording;
+  document.getElementById('mgmtProdHasSizeOption').checked = shouldShowStickerSizes(p);
   document.getElementById('mgmtProdWordingPrice').value = Number(p.wording_price || 0).toFixed(2);
   document.getElementById('mgmtProdImageUrl').value = p.image_url || '';
   const fileEl = document.getElementById('mgmtProdImageFile');
@@ -3164,16 +3195,7 @@ function editMgmtProduct(index) {
   mgmtPendingImages = [];
   renderMgmtImageGrid();
 
-  const formCard = titleEl?.closest('.mgmt-card');
-  if (formCard) {
-    formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    formCard.style.boxShadow = '0 0 0 3px rgba(194, 24, 91, 0.28)';
-    setTimeout(() => { formCard.style.boxShadow = ''; }, 1600);
-  }
-  setTimeout(() => {
-    document.getElementById('mgmtProdName')?.focus({ preventScroll: true });
-  }, 250);
-  showToast(`Mengedit produk: ${p.name}`);
+  openInlineProductModal(p);
 }
 
 function previewMgmtImages(e) {
@@ -3229,6 +3251,7 @@ async function saveMgmtProductForm(e) {
       base_price: parseFloat(document.getElementById('mgmtProdPrice').value || '0'),
       size_spec: document.getElementById('mgmtProdSize').value.trim(),
       has_wording_option: document.getElementById('mgmtProdHasWording').checked,
+      has_size_option: document.getElementById('mgmtProdHasSizeOption').checked,
       wording_price: parseFloat(document.getElementById('mgmtProdWordingPrice').value || '0'),
       image_url: urls.join(', '),
       description: document.getElementById('mgmtProdDesc').value.trim(),
@@ -3238,8 +3261,12 @@ async function saveMgmtProductForm(e) {
     if (res.status === 'success') {
       showToast(res.message || 'Produk berjaya disimpan!');
       resetMgmtProductForm();
-      loadMgmtProducts();
-      loadProducts();
+      activeCategory = 'Semua';
+      localStorage.setItem('ksc_active_cat', 'Semua');
+      const searchEl = document.getElementById('productSearchInput');
+      if (searchEl) searchEl.value = '';
+      await loadMgmtProducts();
+      await loadProducts();
     } else {
       if (res.code === 401) logoutMgmt();
       else showToast(res.message || 'Gagal menyimpan produk.');
