@@ -2022,12 +2022,37 @@ async function callApi(payload) {
   return res.json();
 }
 
+function getLocalSizeOptionMap() {
+  try {
+    return JSON.parse(localStorage.getItem('ksc_size_opt_map') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function setLocalSizeOption(productId, name, enabled) {
+  try {
+    const map = getLocalSizeOptionMap();
+    if (productId) map['id:' + productId] = Boolean(enabled);
+    if (name) map['name:' + String(name).trim().toLowerCase()] = Boolean(enabled);
+    localStorage.setItem('ksc_size_opt_map', JSON.stringify(map));
+  } catch (e) {}
+}
+
 function shouldShowStickerSizes(p) {
   if (!p) return false;
   if (p.has_size_option !== undefined && p.has_size_option !== null && String(p.has_size_option).trim() !== '') {
     return p.has_size_option === true || String(p.has_size_option).trim().toLowerCase() === 'true';
   }
-  return (p.name || '').toLowerCase().includes('sticker');
+  const map = getLocalSizeOptionMap();
+  if (p.product_id && Object.prototype.hasOwnProperty.call(map, 'id:' + p.product_id)) {
+    return Boolean(map['id:' + p.product_id]);
+  }
+  const lname = String(p.name || '').trim().toLowerCase();
+  if (lname && Object.prototype.hasOwnProperty.call(map, 'name:' + lname)) {
+    return Boolean(map['name:' + lname]);
+  }
+  return p.product_id === 'PROD-004';
 }
 
 async function loadProducts() {
@@ -2297,8 +2322,10 @@ async function saveInlineProduct(e) {
       description: document.getElementById('inProdDesc').value.trim(),
       is_active: document.getElementById('inProdIsActive').checked
     };
+    setLocalSizeOption(product.product_id, product.name, product.has_size_option);
     const res = await callApi({ action: 'adminSaveProduct', adminToken, product });
     if (res.status === 'success') {
+      if (res.productId) setLocalSizeOption(res.productId, product.name, product.has_size_option);
       showToast(res.message || 'Produk berjaya disimpan!');
       closeInlineProductModal();
       activeCategory = 'Semua';
@@ -3257,8 +3284,10 @@ async function saveMgmtProductForm(e) {
       description: document.getElementById('mgmtProdDesc').value.trim(),
       is_active: document.getElementById('mgmtProdIsActive').checked
     };
+    setLocalSizeOption(product.product_id, product.name, product.has_size_option);
     const res = await callApi({ action: 'adminSaveProduct', adminToken: mgmtToken, product });
     if (res.status === 'success') {
+      if (res.productId) setLocalSizeOption(res.productId, product.name, product.has_size_option);
       showToast(res.message || 'Produk berjaya disimpan!');
       resetMgmtProductForm();
       activeCategory = 'Semua';
